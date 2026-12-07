@@ -1,0 +1,61 @@
+ASYAVUS — YAYIN REHBERİ
+=======================
+
+Bu klasördeki dosyaları web sunucunuzun kök dizinine yüklemeniz yeterlidir.
+
+  index.html                    Ana sayfa (Finans ve Üretim grupları)
+  mizaniq.html                  MizanIQ ürün sayfası
+  feras.html                    FERAS ürün sayfası
+  tasniq.html                   TasnIQ ürün sayfası
+  konfexa.html                  KonfexA ürün sayfası
+  mihenk.html                   Mihenk ürün sayfası
+  ayar.js                       TÜM SAYFALARIN AYARLARI — yalnızca bu dosyayı doldurun
+  favicon.svg / favicon-32.png  Sekme ikonu
+  apple-touch-icon.png          iPhone ana ekran ikonu
+  paylasim-*.png                Her sayfa için WhatsApp / LinkedIn paylaşım görseli (1200×630)
+  robots.txt                    Arama motorları için
+  lisanslar/                    Gömülü yazı tiplerinin SIL OFL lisansları
+
+1) BİLGİLERİ DOLDURUN
+   ayar.js dosyasını bir metin düzenleyiciyle açın (altı sayfanın hepsi bu tek
+   dosyayı okur). Şirket unvanı, MERSİS, vergi bilgileri, adres, iletişim, barındırma
+   bilgileri, saklama süresi ve yetkili mahkemeyi yazın. Demo taleplerinin gideceği
+   e-posta adresini ve/veya WhatsApp numarasını girin.
+   Eksik kalan her bilgi sitede sarı [eksik] etiketiyle görünür; sağ üstteki
+   "Taslak" düğmesi neyin eksik olduğunu listeler.
+
+2) HUKUKÇU KONTROLÜ
+   Aydınlatma metni, açık rıza metni, çerez politikası ve kullanım koşulları
+   güncel mevzuata göre hazırlanmış taslaklardır. Yayından önce KVKK konusunda
+   uzman bir hukukçuya kontrol ettirin.
+
+3) BARINDIRMA
+   Sunucular Türkiye dışındaysa ziyaretçilerin IP adresleri yurt dışına aktarılmış
+   olur. Bu durumda KVKK m.9 uyarınca Kurul'un standart sözleşmesini sağlayıcıyla
+   imzalayıp imzadan sonra 5 iş günü içinde Kurum'a bildirmeniz gerekir.
+   Türkiye'de barındırma bu adımı ortadan kaldırır.
+
+4) ALAN ADI
+   Her sayfanın başındaki yorum satırında canonical, og:url ve og:image
+   etiketleri hazır; ALANADINIZ yazan yeri kendi alan adınızla değiştirip açın. HTTPS açık olsun.
+   robots.txt içindeki Sitemap satırını da alan adınızla güncelleyin.
+
+5) TİCARİ İLETİ
+   Kampanya / tanıtım iletisi gönderecekseniz İleti Yönetim Sistemi'ne (iys.org.tr)
+   kaydolun ve formdan gelen onayları İYS'ye işleyin.
+
+6) VERBİS
+   Yıllık çalışan sayısı 50 ve üzeri veya yıllık mali bilanço toplamı 100 milyon TL
+   ve üzeri ise VERBİS kaydı zorunludur.
+
+7) ANALİTİK EKLERSENİZ
+   ayar.js içinde analitik: true yapın, aracın adını ve çerez süresini yazın. Aracın
+   kodunu <script type="text/plain" data-cerez="analitik"> ... </script> içine koyun;
+   yalnızca ziyaretçi onay verirse çalışır. Ayrıca her sayfanın başındaki
+   Content-Security-Policy satırına (her sayfada) aracın alan adlarını eklemeniz gerekir.
+   Tam onay bandını önizlemek için adresin sonuna #cerez-onizleme ekleyin.
+
+8) YAYINA AL
+   Her şey tamamsa ayar.js içinde taslak: false yapın.
+   Not: Sayfalar ayar.js olmadan da açılır (ör. telefonda tek dosya önizleme);
+   o durumda boş şablon ayarlar ve "Taslak" düğmesi görünür.
