@@ -59,3 +59,19 @@ Bu klasördeki dosyaları web sunucunuzun kök dizinine yüklemeniz yeterlidir.
    Her şey tamamsa ayar.js içinde taslak: false yapın.
    Not: Sayfalar ayar.js olmadan da açılır (ör. telefonda tek dosya önizleme);
    o durumda boş şablon ayarlar ve "Taslak" düğmesi görünür.
+
+----------------------------------------------------------------
+PORTFÖY MODU (24.12.2026)
+----------------------------------------------------------------
+Şirket kuruluşu tamamlanana kadar site ürün tanıtım ve portföy modunda:
+- Demo/iletişim/sipariş/ödeme formu yok; site kişisel veri toplamaz.
+- Yasal bölüm: Gizlilik ve Çerez Bildirimi, Kullanım Koşulları, Künye.
+- Yayın öncesi kontrol paneli ziyaretçiye görünmez. Yönetici açmak için
+  adresin sonuna #yonetici ekler (ör. asyavus.com/#yonetici); o tarayıcıda
+  "Taslak" çipi görünür. Kapatmak: #yonetici-cikis.
+  Not: Bu bir gizleme anahtarıdır, şifreli giriş değildir; panelde gizli
+  bilgi yoktur, yalnızca eksik bilgi listesi vardır.
+- Kuruluş bitince: src/build.py içinde PORTFOY=False yapılır, ayar.js
+  doldurulur (taslak:false), site yeniden üretilir; formlar ve tam KVKK
+  metinleri geri gelir.
+- CNAME / DNS / özel alan adı ayarlarına bu güncellemede dokunulmadı.
