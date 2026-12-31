@@ -103,5 +103,6 @@ document.addEventListener('change',function(e){var s=e.target;if(s.matches&&s.ma
 document.addEventListener('submit',function(e){e.preventDefault()},true);window.addEventListener('scroll',balon,{passive:true});
 window.addEventListener('popstate',function(e){var q=e.state;if(q&&q.r){firma=q.f||0;rota(q.r,false)}else rota('home',false)});
 A.kur({urun:'MizanIQ',sayfa:'mizaniq.html',ilk:'home',ekranlar:EKRANLAR,git:function(id){rota(id)}});
+window.addEventListener('load',function(){window.scrollTo(0,0);requestAnimationFrame(function(){window.scrollTo(0,0)})});
 })();
 </script></body></html>
