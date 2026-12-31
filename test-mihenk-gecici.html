@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Mihenk demo sınaması (geçici)</title>
+<style>body{font:14px/1.4 system-ui;margin:12px;background:#fff;color:#111}pre{white-space:pre-wrap;font-size:13px}#g{display:flex;flex-wrap:wrap;gap:12px}iframe{border:1px solid #999;background:#fff}figure{margin:0}</style></head><body>
+<h1>Mihenk demo sınaması</h1><pre id="s">çalışıyor…</pre><div id="alan"></div><div id="g"></div>
+<script>
+const D='demo-mihenk.html',ids=['ozet','siparisler','onay','cari','mutabakat','uretim','canta','hazir','urunler','hurda','musteriler','bildirim','gecmis'];
+const pen=[['siparisler','ac:order'],['hurda','ac:scrap'],['hazir','ac:sale'],['urunler','urun:'],['siparisler','siparis:SPR-2086'],['mutabakat','form:'],['uretim','uretim:URT-332']];
+const S=document.getElementById('s'),alan=document.getElementById('alan'),yaz=t=>S.textContent+='\n'+t,bek=ms=>new Promise(r=>setTimeout(r,ms));S.textContent='';
+const ac=(w,ayar)=>new Promise(r=>{const f=document.createElement('iframe');f.width=w;f.height=844;f.onload=()=>r(f);ayar(f);alan.replaceChildren(f)});
+function tasan(d){const W=d.documentElement.clientWidth,o=[];if(d.documentElement.scrollWidth>W)o.push('SAYFA+'+(d.documentElement.scrollWidth-W));
+ for(const e of d.querySelectorAll('#ekran *,#pencere *')){const b=e.getBoundingClientRect();if(!b.width||b.right<=W+1&&b.left>=-1)continue;let p=e,k=false;while(p=p.parentElement){const x=d.defaultView.getComputedStyle(p).overflowX;if(x==='auto'||x==='scroll'||x==='hidden'){k=true;break}}if(!k){o.push(e.tagName+':'+e.textContent.trim().slice(0,25));break}}return o}
+const kotu=d=>/NaN|undefined|\[object|§|Infinity/.test(d.getElementById('ekran').innerText+d.getElementById('pencere').innerText);
+async function gez(d,ad){let e=0,p=0,h=[];const tik=s=>{const b=d.querySelector(s);if(!b)throw Error('yok '+s);b.click()};
+ for(const i of ids){tik('aside [data-do="git:'+i+'"]');await bek(30);const t=tasan(d);if(t.length||kotu(d))h.push(i+' '+t.join(',')+(kotu(d)?' METİN':''));else e++}
+ for(const [i,s] of pen){tik('aside [data-do="git:'+i+'"]');tik('#ekran [data-do^="'+s+'"]');await bek(60);const P=d.getElementById('pencere');if(!P.childNodes.length){h.push('pencere açılmadı '+s);continue}const t=tasan(d);if(t.length||kotu(d))h.push('pencere '+s+' '+t.join(','));else p++;tik('#pencere [data-do=kapat]')}
+ yaz(ad+': '+e+'/13 ekran, '+p+'/7 pencere sorunsuz'+(h.length?' | SORUN: '+h.join(' ; '):''))}
+(async()=>{try{yaz(navigator.userAgent);
+ for(const w of [360,390,430,768,1366]){const f=await ac(w,x=>x.src=D);await bek(150);const d=f.contentDocument;await gez(d,w+' px (düzen '+d.documentElement.clientWidth+')');yaz('   ağ isteği: '+f.contentWindow.performance.getEntriesByType('resource').length)}
+ const h=await (await fetch(D)).text();window.HATA=[];const kap='<script>addEventListener("error",e=>parent.HATA.push("hata: "+e.message));addEventListener("unhandledrejection",e=>parent.HATA.push("söz: "+e.reason));document.addEventListener("securitypolicyviolation",e=>parent.HATA.push("CSP: "+e.violatedDirective+" "+e.blockedURI));for(const k of ["error","warn"]){const o=console[k];console[k]=(...a)=>{parent.HATA.push(k+": "+a.join(" "));o(...a)}}<\/script>';
+ const f=await ac(390,x=>x.srcdoc=h.replace('<head>','<head>'+kap));await bek(150);await gez(f.contentDocument,'konsol turu, 390 px');yaz('konsol hatası/uyarısı/CSP ihlali: '+(HATA.length?HATA.join(' ; '):'0'));yaz('BİTTİ')}catch(e){yaz('SINAMA HATASI '+e.stack)}
+ alan.replaceChildren();for(const i of ids){const f=document.createElement('iframe');f.width=390;f.height=844;f.src=D+'#'+i;document.getElementById('g').append(f)}
+})();
+</script></body></html>
