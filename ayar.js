@@ -19,6 +19,9 @@ window.ASYAVUS_AYAR = {
   kep: '',                      // kayıtlı elektronik posta adresi
   kvkkEposta: '',               // KVKK başvuruları (boşsa genel e-posta kullanılır)
 
+  /* Kapalı aday. Yalnız Başkan / hukuk onayı ve doğrulanmış sunucu ucu ile açılır. */
+  demoBasvuru: { acik: false, uc: '', surum: '', metin: '' },
+
   /* Demo talepleri nereye gitsin? (en az biri) */
   demoEposta: '',               // örn. demo@alanadiniz.com.tr
   demoWhatsapp: '',             // ülke koduyla, sadece rakam: 905xxxxxxxxx
