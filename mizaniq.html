@@ -674,7 +674,7 @@ mark.eksik{background:rgba(255,181,71,.15);color:var(--saffron);border-radius:5p
   <nav class="nav-links">
     <a href="index.html#finans">Finans</a><a href="index.html#uretim">Üretim</a><a href="index.html#ilke">İlkeler</a><a href="index.html#kurulum">Kurulum</a>
   </nav>
-  <a href="#ozellikler" class="btn btn-primary"><span>Özellikler</span></a>
+  <a href="#canli" class="btn btn-primary"><span>Canlı demo</span></a>
   <button class="menu-btn" aria-label="Menüyü aç" aria-expanded="false" aria-controls="index"><i></i></button>
 </header>
 <div id="index" aria-hidden="true">
@@ -696,22 +696,48 @@ mark.eksik{background:rgba(255,181,71,.15);color:var(--saffron);border-radius:5p
       <h1 id="h1">MizanIQ</h1>
       <p class="tl">Firmayı bankanın gördüğü gibi görün.</p>
       <p class="lede">Son üç yılın ve son dönemin mizanını; Findeks raporu, çek raporu ve müşteri ekstresiyle birlikte okur. Oran ve mizan analizini banka gözüyle yorumlar, firmayı finansal yönden yönlendirir.</p>
-      <div class="cta-row"><a href="#ozellikler" class="btn btn-primary">Ürün özelliklerini incele <svg class="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="#aile" class="btn btn-ghost">Aynı aileden <svg class="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+      <div class="cta-row"><a href="#canli" class="btn btn-primary">Canlı demoyu dene <svg class="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="#aile" class="btn btn-ghost">Aynı aileden <svg class="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
       <div class="aud"><span>Mali müşavirler</span><span>KOBİ'ler</span><span>Finans ekipleri</span></div>
     </div>
     <div class="ph-mark" style="color:var(--fg)"><svg class="" viewBox="0 0 64 64" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="32" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="54" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="10" cy="32" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="32" cy="32" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="54" cy="32" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="10" cy="54" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="32" cy="54" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle cx="54" cy="54" r="8.2" fill="none" stroke="currentColor" stroke-opacity=".14" stroke-width=".6"/><circle class="pp" style="--i:0" cx="10" cy="10" r="8.2" fill="currentColor"/><circle class="pp" style="--i:1" cx="54" cy="10" r="8.2" fill="currentColor"/><circle class="pp" style="--i:2" cx="10" cy="32" r="8.2" fill="#8796FF"/><circle class="pp" style="--i:3" cx="32" cy="32" r="8.2" fill="#8796FF"/><circle class="pp" style="--i:4" cx="54" cy="32" r="8.2" fill="#8796FF"/><circle class="pp" style="--i:5" cx="32" cy="54" r="8.2" fill="currentColor"/></svg><span class="lbl">Finansal analiz</span></div>
   </div>
 </section>
+<section class="sec" id="canli" aria-labelledby="h-canli" style="padding-top:clamp(40px,6vw,80px)">
+  <div class="wrap">
+    <div class="sec-label">§ 01 — Canlı demo</div>
+    <h2 id="h-canli" data-reveal style="max-width:22ch">Bir senaryo deneyin: <em class="s">skor nasıl değişiyor?</em></h2>
+    <div class="stage stage-solo" style="margin-top:44px" data-reveal>
+      <div class="stage-bar"><span class="dots"><i></i><i></i><i></i></span><span>mizaniq / banka-gözüyle-skor</span><span class="demo-note">Temsili veri</span></div>
+      <div class="panel"><div class="demo mz">
+            <div>
+              <div class="radar-wrap"><svg id="radar" viewBox="-170 -150 340 300" role="img" aria-label="Altı eksenli finansal profil grafiği"></svg></div>
+              <div class="score">
+                <div><div class="lab">Banka gözüyle skor</div><div class="big"><span id="scoreNum">0</span><small>/100</small></div></div>
+                <span class="badge" id="scoreBadge">—</span>
+              </div>
+            </div>
+            <div>
+              <div class="lab mono" style="font-size:11px;letter-spacing:.12em;color:var(--mute);margin-bottom:14px">SENARYO SİMÜLASYONU</div>
+              <div class="ctl"><div class="ctl-top"><label for="dso">Ortalama tahsilat süresi</label><b><span id="dsoV">70</span> gün</b></div><input type="range" id="dso" min="15" max="150" value="70"></div>
+              <div class="ctl"><div class="ctl-top"><label for="lev">Kısa vadeli borç / özkaynak</label><b><span id="levV">1,3</span>×</b></div><input type="range" id="lev" min="0.2" max="3" step="0.1" value="1.3"></div>
+              <div class="ctl"><div class="ctl-top"><label for="stk">Stok devir süresi</label><b><span id="stkV">85</span> gün</b></div><input type="range" id="stk" min="10" max="180" value="85"></div>
+              <button class="switch" id="late" role="switch" aria-checked="false"><span>Findeks'te son 12 ayda gecikme kaydı</span><span class="k" aria-hidden="true"></span></button>
+              <ul class="finds" id="finds" aria-live="polite"></ul>
+            </div>
+          </div></div>
+    </div>
+  </div>
+</section>
 <section class="sec paper" id="ozellikler" aria-labelledby="h-oz">
   <div class="wrap">
-    <div class="sec-label">§ 01 — Özellikler</div>
+    <div class="sec-label">§ 02 — Özellikler</div>
     <h2 id="h-oz" data-reveal>MizanIQ <em class="s">neler yapar?</em></h2>
     <div class="fgrid"><div class="fi" data-reveal><span class="n">01</span><h3>Çapraz doğrulama</h3><p>Mizan; Findeks, çek raporu ve müşteri ekstresiyle karşılaştırılır, birbirini tutmayan kalemler ayrılır.</p></div><div class="fi" data-reveal><span class="n">02</span><h3>Banka gözüyle skor</h3><p>Oranlar, risk geçmişi ve vade yapısı tek bir skora ve uyarı listesine dönüşür.</p></div><div class="fi" data-reveal><span class="n">03</span><h3>Senaryo simülasyonu</h3><p>Tahsilat süresi, borç yapısı ve stok gibi kalemleri değiştirip etkisini önceden görün.</p></div><div class="fi" data-reveal><span class="n">04</span><h3>Reel trend</h3><p>Dönemler arası karşılaştırmalar enflasyondan arındırılmış değerlerle yapılır.</p></div><div class="fi" data-reveal><span class="n">05</span><h3>Sektör kıyası</h3><p>Firmanın oranları sektörüyle yan yana değerlendirilir.</p></div><div class="fi" data-reveal><span class="n">06</span><h3>Konsolide grup</h3><p>Grup firmaları tek tek ve birlikte, konsolide olarak değerlendirilir.</p></div><div class="fi" data-reveal><span class="n">07</span><h3>Bilanço makyajını ayıklama</h3><p>Ters bakiyeli müşteri ve satıcılar, ortaklardan alacak ve ortaklara borç ayrıştırılır; önemsiz küçük bakiyeler sorun gibi gösterilmez.</p></div><div class="fi" data-reveal><span class="n">08</span><h3>Yönetici raporu</h3><p>Tablo ve grafik ağırlıklı PDF rapor; rakam yığını yerine okunur bulgular.</p></div></div>
   </div>
 </section>
 <section class="sec" id="akis" aria-labelledby="h-akis">
   <div class="wrap">
-    <div class="sec-label">§ 02 — Nasıl çalışır</div>
+    <div class="sec-label">§ 03 — Nasıl çalışır</div>
     <h2 id="h-akis" data-reveal>Dört adımda <em class="s">MizanIQ.</em></h2>
     <ol class="flow" data-reveal><span class="bar2" aria-hidden="true"></span><li class="step"><span class="k">01</span><h3>Mizanları yükleyin</h3><p>Son üç yılın ve son dönemin mizanı.</p></li><li class="step"><span class="k">02</span><h3>Raporları ekleyin</h3><p>Findeks, çek raporu ve müşteri ekstresi.</p></li><li class="step"><span class="k">03</span><h3>Analiz</h3><p>Oran ve mizan analizi, çapraz doğrulama ve skor.</p></li><li class="step"><span class="k">04</span><h3>Rapor</h3><p>Yönetici raporu ve yönlendirme.</p></li></ol>
     <div class="where" data-reveal><svg viewBox="0 0 44 44" fill="none" stroke="#8796FF" stroke-width="1.4" aria-hidden="true"><rect x="5" y="9" width="34" height="24" rx="4"/><path d="M14 38h16M22 33v5"/><circle cx="22" cy="21" r="4"/></svg><div><h3>Nerede çalışır?</h3><p>Bulut ya da firma içi kurulum. Firma içi kurulumda belgeler ve analizler kurumunuzun sunucusunda kalır.</p></div><a href="index.html#kurulum" class="btn btn-ghost">Kurulum seçenekleri <svg class="ar" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
@@ -719,7 +745,7 @@ mark.eksik{background:rgba(255,181,71,.15);color:var(--saffron);border-radius:5p
 </section>
 <section class="sec" id="aile" aria-labelledby="h-aile" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-label">§ 03 — Aynı aileden</div>
+    <div class="sec-label">§ 04 — Aynı aileden</div>
     <h2 id="h-aile" data-reveal>Finans ve muhasebe</h2>
     <div class="cards" style="margin-top:40px"><a class="pcard" href="feras.html" data-reveal>
   <div class="top"><svg class="gl" viewBox="0 0 64 64" aria-hidden="true"><circle style="--i:0" cx="32" cy="10" r="8.2" fill="currentColor"/><circle style="--i:1" cx="10" cy="32" r="8.2" fill="#8796FF"/><circle style="--i:2" cx="32" cy="32" r="8.2" fill="#8796FF"/><circle style="--i:3" cx="54" cy="32" r="8.2" fill="#8796FF"/><circle style="--i:4" cx="32" cy="54" r="8.2" fill="currentColor"/></svg><span class="tag">Finansal öngörü sistemi</span></div>
@@ -742,15 +768,15 @@ mark.eksik{background:rgba(255,181,71,.15);color:var(--saffron);border-radius:5p
 <section class="sec lapis" id="demo" aria-labelledby="h-demo">
   <div class="wrap dm">
     <div class="dm-l">
-      <div class="sec-label">§ 04 — Demo</div>
+      <div class="sec-label">§ 05 — Demo</div>
       <h2 id="h-demo" data-reveal>Demo talepleri <em class="s">yakında açılıyor.</em></h2>
       <p data-reveal data-d="1">Asyavus şirket kuruluş sürecinde. Bu dönemde site yalnızca ürünlerimizi tanıtıyor; demo, teklif ve iletişim formları kuruluş tamamlandığında açılacak.</p>
     </div>
     <div class="fcard" data-reveal data-d="1">
-      <div class="fhead"><span>Şimdilik</span><span>Ürün tanıtımı</span></div>
-      <h3 style="font-size:24px;font-weight:500;letter-spacing:-.03em;margin-bottom:10px">Ürünlerimizi inceleyin</h3>
-      <p class="fnote" style="margin:0 0 6px">Canlı ürün demoları şu anda kapalı. Ürünlerin özelliklerini ve çalışma şekillerini tanıtım sayfalarından inceleyebilirsiniz.</p>
-      <div class="dm-l"><ul style="margin-top:14px"><li><span>01</span><a href="mizaniq.html">MizanIQ</a></li><li><span>02</span><a href="feras.html">FERAS</a></li><li><span>03</span><a href="tasniq.html">TasnIQ</a></li><li><span>04</span><a href="konfexa.html">KonfexA</a></li><li><span>05</span><a href="mihenk.html">Mihenk</a></li></ul></div>
+      <div class="fhead"><span>Şimdilik</span><span>Kayıt gerekmez</span></div>
+      <h3 style="font-size:24px;font-weight:500;letter-spacing:-.03em;margin-bottom:10px">Ürünleri şimdi deneyin</h3>
+      <p class="fnote" style="margin:0 0 6px">Her ürün sayfasında temsili verilerle çalışan kısa bir örnek demo var. Girdiğiniz değerler yalnızca tarayıcınızda kalır. Tam program demoları şu anda kapalıdır.</p>
+      <div class="dm-l"><ul style="margin-top:14px"><li><span>01</span><a href="mizaniq.html#canli">MizanIQ — canlı demo</a></li><li><span>02</span><a href="feras.html#canli">FERAS — canlı demo</a></li><li><span>03</span><a href="tasniq.html#canli">TasnIQ — canlı demo</a></li><li><span>04</span><a href="konfexa.html#canli">KonfexA — canlı demo</a></li><li><span>05</span><a href="mihenk.html#canli">Mihenk — canlı demo</a></li></ul></div>
     </div>
   </div>
 </section>
@@ -817,8 +843,8 @@ mark.eksik{background:rgba(255,181,71,.15);color:var(--saffron);border-radius:5p
   <h4>Kişisel veri toplanmaz</h4>
   <p>Bu sitede iletişim, demo talebi, sipariş veya ödeme formu bulunmamaktadır. Ziyaretçilerden ad, telefon, e-posta gibi kişisel veriler istenmez ve toplanmaz.</p>
 
-  <h4>Ürün tanıtımları</h4>
-  <p>Canlı ürün demoları şu anda kapalıdır. Site yalnızca ürün tanıtımı sunmaktadır.</p>
+  <h4>Ürün demoları</h4>
+  <p>Sayfalardaki canlı demolar yalnızca sizin tarayıcınızda ve temsili verilerle çalışır. Demolara girdiğiniz değerler hiçbir yere gönderilmez ve kaydedilmez.</p>
 
   <h4>Barındırma</h4>
   <p>Site, GitHub Pages (GitHub, Inc.) altyapısında yayımlanmaktadır. Bu hizmet, sayfaların size ulaştırılabilmesi ve güvenliğin sağlanabilmesi için IP adresi, tarayıcı bilgisi ve erişim zamanı gibi teknik kayıtları kendi sunucularında işleyebilir; bu sunucular yurt dışında bulunabilir. Bu kayıtlar hakkında ayrıntılı bilgi GitHub'ın gizlilik bildiriminde yer almaktadır.</p>
@@ -846,7 +872,7 @@ mark.eksik{background:rgba(255,181,71,.15);color:var(--saffron);border-radius:5p
   <h4>1. Kapsam</h4>
   <p>Bu site, Asyavus markası altında geliştirilen yazılım ürünlerini tanıtmak amacıyla yayımlanmaktadır. Siteyi kullanarak bu koşulları kabul etmiş sayılırsınız.</p>
   <h4>2. Bilgi amaçlı içerik</h4>
-  <p>Sitedeki içerikler ürünlerimizi tanıtmak amacıyla hazırlanmıştır ve yatırım, finansal, hukuki veya mali müşavirlik tavsiyesi niteliği taşımaz. Ürün tanıtımlarında örnek olarak gösterilen tüm rakamlar, skorlar ve hesap kodları <b>temsilidir</b>; gerçek bir firmaya ait değildir. Ürün özellikleri ve kurulum seçenekleri ürüne göre farklılık gösterebilir.</p>
+  <p>Sitedeki içerikler ürünlerimizi tanıtmak amacıyla hazırlanmıştır ve yatırım, finansal, hukuki veya mali müşavirlik tavsiyesi niteliği taşımaz. Ürün ekranlarındaki demolarda gösterilen tüm rakamlar, skorlar ve hesap kodları <b>temsilidir</b>; gerçek bir firmaya ait değildir. Ürün özellikleri ve kurulum seçenekleri ürüne göre farklılık gösterebilir.</p>
   <h4>3. Fikri mülkiyet</h4>
   <p>Sitedeki metin, görsel, logo, ürün adları ve tasarımlar izin alınmadan kopyalanamaz, çoğaltılamaz ve ticari amaçla kullanılamaz. Sitede kullanılan yazı tipleri SIL Open Font License kapsamındadır.</p>
   <h4>4. Sorumluluk</h4>
