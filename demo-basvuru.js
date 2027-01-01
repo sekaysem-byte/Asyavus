@@ -6,10 +6,39 @@
   let endpoint;
   try { endpoint = new URL(cfg.uc); } catch { return; }
   if (cfg.acik !== true || A.taslak !== false || !A.unvan?.trim() || !cfg.metin?.trim() || !cfg.surum?.trim() || cfg.surum.length > 40 ||
+      cfg.baskanOnaySurum !== cfg.surum || cfg.hukukOnaySurum !== cfg.surum || cfg.aliciDogrulandi !== true ||
+      !Number.isInteger(cfg.saklamaGun) || cfg.saklamaGun < 1 || cfg.saklamaGun > 1095 || cfg.onaySaklamaGun !== cfg.saklamaGun ||
+      !A.adres?.trim() || !cfg.hakBasvuru?.trim() || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(A.kvkkEposta || A.eposta || "") ||
       endpoint.protocol !== "https:" || endpoint.username || endpoint.password || endpoint.search || endpoint.hash) return;
   const section = document.querySelector("#demo");
   if (!section) return;
   const secili = location.pathname.split("/").pop().replace(/\.html$/, "");
+  const privacy = document.querySelector('article[data-doc="gizlilik"]');
+  // Metin ve form atomik: beklenen yasal bölümler yoksa form eklenmez.
+  if (!privacy) return;
+  const basliklar = Object.fromEntries([...privacy.querySelectorAll("h4")].map(h => [h.textContent.trim(), h]));
+  const gerekli = ["Kişisel veri toplanmaz","Ürün demoları","Çerezler","Haklarınız","Değişiklik"];
+  if (gerekli.some(k => !basliklar[k]?.nextElementSibling)) return;
+  const sorumlu = "Veri sorumlusu: " + A.unvan + " — " + A.adres + ". İletişim: " + (A.kvkkEposta || A.eposta) + ".";
+  const amac = "Ad, firma, iletişim kanalı, ürün ve isteğe bağlı randevu tercihi yalnız demo başvurusunu değerlendirmek ve görüşme için iletişim kurmak üzere işlenir.";
+  const saklama = "Demo başvurusu kişisel bilgileri ilk kayıt tarihinden itibaren " + cfg.saklamaGun + " gün sonra silinir; müşteri ilişkisine dönüşen kayıtların işlenmesi ayrı aydınlatmaya tabidir.";
+  const hak = "Hak başvurusu: " + cfg.hakBasvuru;
+  const metin = [sorumlu, amac, saklama, hak, "Aydınlatma sürümü: " + cfg.surum, cfg.metin].join("\n\n");
+  const privacyMeta = privacy.querySelector("p.meta");
+  const tanitim = privacyMeta?.nextElementSibling;
+  if (!tanitim || !section.querySelector("#h-demo") || !section.querySelector(".dm-l")) return;
+  privacyMeta.textContent = "Başvuru aydınlatması sürümü " + cfg.surum;
+  tanitim.textContent = "Bu site ASYAVUS ürünlerini tanıtır. " + sorumlu;
+  basliklar["Kişisel veri toplanmaz"].textContent = "Canlı demo başvurusu ve kişisel veriler";
+  basliklar["Kişisel veri toplanmaz"].nextElementSibling.textContent = amac + " " + saklama + " Sipariş ve ödeme formu bulunmaz.";
+  const ayrinti = document.createElement("p"); ayrinti.className = "db-read"; ayrinti.textContent = metin;
+  basliklar["Kişisel veri toplanmaz"].nextElementSibling.after(ayrinti);
+  basliklar["Ürün demoları"].nextElementSibling.textContent = "Kısa örnek ürün demoları tarayıcınızda temsili verilerle çalışır; örneklerde girilen değerler gönderilmez. Kişiye özel demo başvurusu ayrı formdur.";
+  basliklar["Haklarınız"].nextElementSibling.textContent = hak;
+  basliklar["Çerezler"].nextElementSibling.textContent = "Kısa örnekler yerel çalışır. Canlı demo formu yalnız başvuru gönderildiğinde onaylı sunucuya bağlanır. Çerez tercihleri aşağıda açıklanır.";
+  basliklar["Değişiklik"].nextElementSibling.textContent = "Başvuruya özel aydınlatma metni sürümü: " + cfg.surum + ".";
+  const kunye = document.querySelector('article[data-doc="kunye"] p');
+  if (kunye) kunye.textContent = sorumlu;
   const style = document.createElement("style");
   style.textContent = `
   .db-panel{margin-top:22px;max-width:100%;padding:20px;border:1px solid var(--line,#3e4354);border-radius:16px;background:var(--ink3,#111521)}
@@ -31,8 +60,6 @@
   header.textContent = "Canlı demo talep edin.";
   const intro = header.nextElementSibling;
   if (intro) intro.textContent = "İşletmenize uygun ürünü birlikte inceleyelim. Başvurunuzun ardından görüşme için size ulaşacağız; program hesabı otomatik açılmaz.";
-  const privacy = [...document.querySelectorAll("article p")].find(p => p.textContent.includes("Bu sitede iletişim, demo talebi, sipariş veya ödeme formu bulunmamaktadır."));
-  if (privacy) privacy.textContent = "Bu sitede yalnızca demo talebiniz için gereken iletişim bilgileri alınır. İşlem öncesi başvuruya özel aydınlatma metni sunulur. Sipariş ve ödeme formu bulunmaz.";
   const panel = document.createElement("div");
   panel.className = "db-panel";
   panel.innerHTML = `<h3 id="db-heading">Demo başvurusu</h3><p>Adınız, firmanız ve en az bir iletişim kanalınız yeterli.</p>
@@ -53,7 +80,7 @@
     </form>`;
   section.querySelector(".dm-l").append(panel);
   const f = panel.querySelector("form"), e = f.elements, durum = f.querySelector(".db-status"), b = f.querySelector("button");
-  panel.querySelector(".db-read").textContent = cfg.metin;
+  panel.querySelector(".db-read").textContent = metin;
   Object.entries(urunler).forEach(([k,v]) => e.urun.add(new Option(v,k)));
   if (Object.hasOwn(urunler,secili)) e.urun.value = secili;
   const ist = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
@@ -79,9 +106,11 @@
     try {
       const res = await fetch(endpoint.href, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({...payload,istek,metin:cfg.surum}), credentials:"omit", redirect:"error", cache:"no-store", signal:controller.signal});
       const j = await res.json().catch(() => null);
-      if (!res.ok || j?.tamam !== true || !/^DT-\d{5,}$/.test(j.no ?? "")) { durum.textContent = mesaj[j?.hata] || "Başvuru kaydı doğrulanamadı. Bilgileriniz ekranda kaldı; tekrar deneyebilirsiniz."; return; }
+      if (!res.ok || j?.tamam !== true || !/^DT-\d{5,}$/.test(j.no ?? "") || typeof j.birlestirildi !== "boolean") { durum.textContent = mesaj[j?.hata] || "Başvuru kaydı doğrulanamadı. Bilgileriniz ekranda kaldı; tekrar deneyebilirsiniz."; return; }
       f.reset(); if (Object.hasOwn(urunler,secili)) e.urun.value = secili; onceki = ""; istek = null;
-      durum.textContent = "Başvurunuz alındı. Başvuru numaranız: " + j.no + ". Görüşme için sizinle iletişime geçeceğiz.";
+      durum.textContent = j.birlestirildi
+        ? "Başvurunuz mevcut taleple birleştirildi. Başvuru numaranız: " + j.no + ". İlk başvurudaki iletişim ve randevu tercihleri değişmedi. Düzeltme için " + (A.kvkkEposta || A.eposta) + " adresinden başvuru numaranızla bize ulaşın."
+        : "Başvurunuz alındı. Başvuru numaranız: " + j.no + ". Görüşme için sizinle iletişime geçeceğiz.";
     } catch { durum.textContent = "Başvuru kaydı doğrulanamadı. Bağlantınızı kontrol edip tekrar deneyin."; }
     finally { clearTimeout(timer); gonderiliyor = false; b.disabled = false; }
   });

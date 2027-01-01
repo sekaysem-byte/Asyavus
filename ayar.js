@@ -20,7 +20,9 @@ window.ASYAVUS_AYAR = {
   kvkkEposta: '',               // KVKK başvuruları (boşsa genel e-posta kullanılır)
 
   /* Kapalı aday. Yalnız Başkan / hukuk onayı ve doğrulanmış sunucu ucu ile açılır. */
-  demoBasvuru: { acik: false, uc: '', surum: '', metin: '' },
+  demoBasvuru: { acik: false, uc: '', surum: '', metin: '', saklamaGun: null,
+    baskanOnaySurum: '', hukukOnaySurum: '', onaySaklamaGun: null, aliciDogrulandi: false,
+    hakBasvuru: '' }, // hakBasvuru: hukukçu onaylı, işleyen başvuru kanalı ve usulü
 
   /* Demo talepleri nereye gitsin? (en az biri) */
   demoEposta: '',               // örn. demo@alanadiniz.com.tr
