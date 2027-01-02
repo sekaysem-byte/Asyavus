@@ -1226,12 +1226,30 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ck],[data-
 if(!cst||cst.v!==A.metinSurumu||PREVIEW){$('#ck').hidden=false;sc&&(sc.style.display='none')}else runConsented(cst);
 
 /* yayın öncesi kontrol */
-const ADM=(()=>{const h=location.hash;try{if(h==='#yonetici')localStorage.setItem('asyavus_yonetici','1');if(h==='#yonetici-cikis')localStorage.removeItem('asyavus_yonetici');var on=localStorage.getItem('asyavus_yonetici')==='1'}catch(e){var on=h==='#yonetici'}if(h==='#yonetici'||h==='#yonetici-cikis')history.replaceState(null,'',location.pathname+location.search);return on})();
-if(A.taslak&&ADM){const REQ=['unvan','mersis','vergiDairesi','vergiNo','adres','telefon','eposta','barindirmaFirma','barindirmaUlke','saklamaSuresi','yetkiliMahkeme'],OPTL=['kep','sicilNo'];
+/* Yerel taslak gösterim tercihi; sunucu oturumu veya erişim yetkisi değildir. */
+const draftChip=$('#draftChip');
+function syncDraftPreview(){
+  const h=location.hash, command=h==='#yonetici'||h==='#yonetici-cikis';
+  let on=false;
+  try{
+    if(h==='#yonetici')localStorage.setItem('asyavus_yonetici','1');
+    if(h==='#yonetici-cikis')localStorage.removeItem('asyavus_yonetici');
+    on=command?h==='#yonetici':localStorage.getItem('asyavus_yonetici')==='1';
+  }catch(e){on=h==='#yonetici'}
+  if(command)history.replaceState(null,'',location.pathname+location.search);
+  if(!A.taslak||!on){
+    const dlg=$('#draft');if(dlg&&!dlg.hidden)closeDlg(dlg);
+    draftChip.hidden=true;return;
+  }
+  const REQ=['unvan','mersis','vergiDairesi','vergiNo','adres','telefon','eposta','barindirmaFirma','barindirmaUlke','saklamaSuresi','yetkiliMahkeme'],OPTL=['kep','sicilNo'];
   const items=REQ.map(k=>({k,l:LBL[k],ok:!!A[k]}));items.push({k:'demo',l:'Demo kanalı (demoEposta veya demoWhatsapp)',ok:!!(A.demoEposta||A.demoWhatsapp)});
   const miss=items.filter(i=>!i.ok).length;
   $('#missList').innerHTML=items.map(i=>`<li class="${i.ok?'ok':''}">${i.l}</li>`).join('')+OPTL.map(k=>`<li class="${A[k]?'ok':'opt'}">${LBL[k]} <span class="muted">(önerilir)</span></li>`).join('');
-  const ch=$('#draftChip');ch.hidden=false;ch.textContent=miss?`Taslak · ${miss} bilgi eksik`:'Taslak · bilgiler tamam';ch.addEventListener('click',()=>openDlg('draft'))}
+  draftChip.hidden=false;draftChip.textContent=miss?`Taslak · ${miss} bilgi eksik`:'Taslak · bilgiler tamam';
+}
+draftChip.addEventListener('click',()=>{if(!draftChip.hidden&&A.taslak)openDlg('draft')});
+syncDraftPreview();
+addEventListener('hashchange',()=>{if(location.hash==='#yonetici'||location.hash==='#yonetici-cikis')syncDraftPreview()});
 
 
 
